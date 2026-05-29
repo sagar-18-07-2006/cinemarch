@@ -119,12 +119,13 @@ This ensures **Game of Thrones → House of the Dragon, Vikings** rather than ra
 
 | Component | Technology |
 |---|---|
-| **Frontend** | Streamlit + Custom CSS (Netflix Theme) |
-| **ML Model** | scikit-learn TF-IDF + Cosine Similarity |
-| **Visualisation** | Plotly interactive bar charts |
+| **Frontend** | Next.js 14 + React 18 + Tailwind CSS |
+| **Backend** | Python Flask + scikit-learn |
+| **ML Model** | TF-IDF Vectorization + Cosine Similarity |
+| **Visualisation** | Plotly interactive charts |
 | **Data Processing** | Pandas, NumPy |
-| **Model Storage** | Python Pickle |
-| **Language** | Python 3.9+ |
+| **Deployment** | Railway.app or Vercel |
+| **Language** | Python 3.9+ / JavaScript/Node.js 18+ |
 
 ---
 
@@ -149,55 +150,110 @@ This ensures **Game of Thrones → House of the Dragon, Vikings** rather than ra
 ## 📁 Project Structure
 
 ```
-CINEMATCH/
+CineMatch/
 │
-├── app.py                  # Streamlit UI — Netflix dark theme
-├── movie_analysis.py                  # Recommendation engine — TF-IDF model
-├── imdb_dataset.csv        # IMDb dataset (20,000 titles)
+├── frontend/               # Next.js React application
+│   ├── app/
+│   │   ├── page.js        # Main search UI
+│   │   ├── layout.js
+│   │   ├── globals.css    # Netflix dark theme
+│   │   └── components/    # React components
+│   ├── package.json
+│   └── next.config.js
+│
+├── api/                    # Python API backend
+│   ├── handler.py         # Vercel serverless function
+│   └── index.py           # Flask development server
+│
+├── imdb_dataset.csv        # Movie database (20,000 titles)
+├── tfidf_model.pkl         # Pre-built ML model
 ├── requirements.txt        # Python dependencies
-└── README.md               # You are here
+│
+└── DEPLOYMENT.md           # Complete deployment guide
+
 ```
 
-> `recommendation_model.pkl` is auto-generated on first run and not committed to the repo.
+**Auto-generated on first run:**
+- `tfidf_model.pkl` — Machine learning model (binary pickle file)
 
 ---
 
-## ⚙️ Installation
+## ⚙️ Installation & Local Development
+
+### Prerequisites
+- Python 3.9+
+- Node.js 18+
+- Git
+
+### Option 1: Full Stack Development
 
 **1. Clone the repository:**
 ```bash
-git clone https://github.com/Lakshya438/CINEMATCH.git
-cd CINEMATCH
+git clone https://github.com/yourusername/cineematch.git
+cd cineematch
 ```
 
-**2. Install dependencies:**
+**2. Build the ML model (first time only):**
+```bash
+pip install scikit-learn pandas numpy
+python movie_analysis.py
+# Creates: tfidf_model.pkl
+```
+
+**3. Install API dependencies:**
 ```bash
 pip install -r requirements.txt
 ```
 
-**3. Build the model (first time only):**
+**4. Install frontend dependencies:**
 ```bash
-python movie_analysis.py
+cd frontend
+npm install
 ```
 
-**4. Run the app:**
+**5. Run the application:**
+
+Terminal 1 — Start Backend:
 ```bash
-streamlit run app.py
+python api/index.py
+# API running at http://localhost:8000
 ```
 
-Open your browser at `http://localhost:8501` 🎉
+Terminal 2 — Start Frontend:
+```bash
+cd frontend
+npm run dev
+# Frontend at http://localhost:3000
+```
+
+### Option 2: Frontend Only
+```bash
+cd frontend
+npm install
+npm run dev
+# Frontend at http://localhost:3000
+# (requires backend running separately)
+```
 
 ---
 
-## 🚀 Usage
+## 🌐 Live Demo
+
+**🚀 Deploy your own in 2 minutes:**
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for complete guide.
+
+Recommended platforms:
+- **Railway.app** ✅ (Best for Python projects)
+- **Vercel** (Best for Next.js)
+- **Render** (Good alternative)
+
 
 1. **Type** any movie or series name in the search bar
-2. **Click** a suggestion from the "Did you mean?" list if multiple matches appear
-3. **View** the source card with full details of your searched title
-4. **Browse** the recommendation cards below
-5. **Analyse** the cosine similarity chart to understand match strength
-6. **Filter** by content type using the sidebar
-7. **Adjust** the number of recommendations (5–20) using the slider
+2. **View** the source card with full details of your searched title
+3. **Browse** the recommendation cards below with similarity percentages
+4. **Analyse** the cosine similarity chart to understand match strength
+5. **Filter** by content type (Movie, TV Series, Mini Series, TV Movie)
 
 ### Quick Search Examples
 
@@ -211,33 +267,28 @@ Open your browser at `http://localhost:8501` 🎉
 
 ---
 
-## 🧪 Test Cases
-
-| ID | Query | Expected Output |
-|---|---|---|
-| TC-01 | `Game of Thrones` | Medieval fantasy series — House of Dragon, Vikings |
-| TC-02 | `Inception` | Sci-Fi/Action movies — Mad Max, Pacific Rim |
-| TC-03 | `Breaking Bad` | Crime drama series — 9.5/10 rating shown |
-| TC-04 | `Asur` | "Did you mean?" → Asur, Asuran, Devasuram |
-| TC-05 | `Avengers` | MCU superhero cluster |
-| TC-06 | `xyznonexistent` | 🕐 "Will Be Added Soon" screen |
-| TC-07 | `The Dark Knight` + Movie filter | Only movies — 96% match for Dark Knight Rises |
-| TC-08 | `Stranger Things` + TV Series filter | Only TV series — horror/supernatural cluster |
-
----
-
 ## 🌐 Deployment
 
-Deployed on **Streamlit Community Cloud** — free hosting.
+🚀 **Deploy in 2 minutes** to Railway, Vercel, or Render!
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://lakshya438-cinematch.streamlit.app)
+See [DEPLOYMENT.md](DEPLOYMENT.md) for complete step-by-step guides.
 
-**To deploy your own:**
-1. Fork this repo
-2. Go to [Website](https://cineematch.streamlit.app/)
-3. Connect your GitHub and select this repo
-4. Set main file as `app.py`
-5. Click Deploy!
+**Recommended Setup:**
+1. **Railway.app** ✅ — Best for this Python + Next.js stack
+2. **Vercel** — Alternative for Next.js
+3. **Render** — Good general purpose option
+
+Quick deploy script:
+```bash
+chmod +x deploy-railway.sh
+./deploy-railway.sh
+```
+
+Or use the Vercel script:
+```bash
+chmod +x deploy-vercel.sh
+./deploy-vercel.sh
+```
 
 ---
 

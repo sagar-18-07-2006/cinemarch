@@ -1,0 +1,17 @@
+name: cineematch
+version: 1.0.0
+description: AI-Powered Movie & Series Recommendation System
+
+buildCommand: cd frontend && npm install && npm run build
+outputDirectory: frontend/.next
+
+framework: nextjs
+
+routes:
+  - src: "/api/.*"
+    dest: "/api/handler.py"
+  - src: "/(.*)"
+    dest: "/frontend/$1"
+
+env:
+  NEXT_PUBLIC_API_URL: https://cineematch.vercel.app/api

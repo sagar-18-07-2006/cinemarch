@@ -1,0 +1,39 @@
+# Build output directory
+.next
+dist
+build
+node_modules
+
+# Python cache
+__pycache__
+*.pyc
+*.pyo
+*.egg-info
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary
+tmp/
+temp/
+*.tmp
+
+# Git
+.git
+.gitignore
